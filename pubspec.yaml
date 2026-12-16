@@ -1,0 +1,60 @@
+name: pacescript
+description: Private, ad-free teleprompter with voice-following scroll, video recording and Windows support.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  shared_preferences: ^2.3.0
+  file_picker: ^8.1.0
+  camera: ^0.11.0
+  camera_windows: ^0.2.5
+  speech_to_text: ^7.0.0
+  wakelock_plus: ^1.2.8
+  path_provider: ^2.1.4
+  gal: ^2.3.0
+  archive: ^4.7.1
+  pdfrx: ^2.11.0
+  share_plus: ^10.0.0
+  in_app_purchase: ^3.2.0
+  window_manager: ^0.4.2
+  hotkey_manager: ^0.2.3
+  floating: ^2.0.0
+  in_app_review: ^2.0.9
+  url_launcher: ^6.3.0
+
+dev_dependencies:
+  flutter_lints: ^4.0.0
+  msix: ^3.16.8
+  flutter_launcher_icons: ^0.14.3
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/icon.png
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/icon.png"
+  adaptive_icon_background: "#1A237E"
+  adaptive_icon_foreground: "assets/icon_fg.png"
+  min_sdk_android: 24
+  windows:
+    generate: true
+    image_path: "assets/icon.png"
+    icon_size: 256
+
+# Fill these in from Partner Center before building the Store package.
+msix_config:
+  display_name: PaceScript
+  publisher_display_name: YOUR NAME
+  identity_name: YOUR.IDENTITY.NAME
+  publisher: CN=YOUR-PUBLISHER-ID
+  msix_version: 1.0.0.0
+  logo_path: assets/icon.png
+  capabilities: internetClient, internetClientServer, privateNetworkClientServer, webcam, microphone
