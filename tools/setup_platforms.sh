@@ -52,4 +52,20 @@ if [ -f "$GP" ] && ! grep -q kotlin.jvm.target.validation.mode "$GP"; then
   printf '\nkotlin.jvm.target.validation.mode=warning\n' >> "$GP"
 fi
 
+# Older plugins (e.g. file_picker) pin an old compileSdk; force 36 on every plugin module.
+cat > android/sdk-fix.gradle <<'GRADLE'
+subprojects {
+    afterEvaluate { p ->
+        def ext = p.extensions.findByName('android')
+        if (ext != null && p.name != 'app') ext.compileSdk = 36
+    }
+}
+GRADLE
+# Must sit at the top, before Flutter's evaluationDependsOn(":app").
+if [ -f android/build.gradle.kts ]; then
+  grep -q sdk-fix android/build.gradle.kts || sed -i '1i apply(from = "sdk-fix.gradle")' android/build.gradle.kts
+elif [ -f android/build.gradle ]; then
+  grep -q sdk-fix android/build.gradle || sed -i "1i apply from: 'sdk-fix.gradle'" android/build.gradle
+fi
+
 echo "Platform setup done."
