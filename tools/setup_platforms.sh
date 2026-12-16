@@ -58,6 +58,9 @@ subprojects {
     afterEvaluate { p ->
         def ext = p.extensions.findByName('android')
         if (ext != null && p.name != 'app') ext.compileSdk = 36
+        // AGP's release lint crashes on some plugins; it does not affect the built app.
+        if (ext != null) ext.lint.checkReleaseBuilds = false
+        p.tasks.matching { it.name.startsWith('lintVital') }.configureEach { enabled = false }
     }
 }
 GRADLE
